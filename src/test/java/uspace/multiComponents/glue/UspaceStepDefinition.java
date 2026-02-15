@@ -1,7 +1,6 @@
 package uspace.multiComponents.glue;
 
 import io.cucumber.java.fr.Alors;
-import io.cucumber.java.fr.Et;
 import io.cucumber.java.fr.Etantdonné;
 import io.cucumber.java.fr.Quand;
 import io.restassured.response.Response;
@@ -84,7 +83,7 @@ public class UspaceStepDefinition {
         ResponseMemory.setResponse(APIHelper.addHyperpropulsionModule(CRUISE_ID, moduleId, powerLevel, activationDays, activationDate));
     }
 
-    @Et("le module d'hyperpropulsion {string} existe")
+    @Alors("le module d'hyperpropulsion {string} existe")
     public void leModuleDHyperpropulsionExiste(String moduleId) {
         Response cruiseResponse = APIHelper.getCruise(CRUISE_ID);
         cruiseResponse.then().body("hyperdriveModules.find { it.id == '" + moduleId + "' }", org.hamcrest.Matchers.notNullValue());
